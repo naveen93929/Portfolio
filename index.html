@@ -1,0 +1,402 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Naveen's modern interactive portfolio — developer, designer, and innovator." />
+    <title>Naveen | Creative Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script>
+    <!-- Cursor SplitType for scramble -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js" defer></script>
+</head>
+
+<body class="loading">
+
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="loader" aria-label="Loading" role="status">
+        <div class="loader-inner">
+            <div class="loader-logo">
+                <span class="logo-bracket">&lt;</span><span class="logo-name">Naveen</span><span
+                    class="logo-bracket">/&gt;</span>
+            </div>
+            <div class="loader-bar-wrap">
+                <div class="loader-bar" id="loader-bar"></div>
+            </div>
+            <div class="loader-pct" id="loader-pct">0%</div>
+            <p class="loader-text">Initialising experience…</p>
+        </div>
+    </div>
+
+    <!-- ===== SCROLL PROGRESS ===== -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- AURORA OVERLAY -->
+    <div id="aurora" aria-hidden="true"></div>
+
+    <!-- PARTICLE CANVAS (click bursts) -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- DUAL CURSOR -->
+    <div id="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" aria-hidden="true"></div>
+
+    <button id="music-toggle" aria-label="Toggle ambient music" class="music-btn">
+        <span class="music-icon">🎵</span>
+        <span class="music-label">Sound</span>
+    </button>
+
+    <nav id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-logo">
+            <span class="logo-bracket">&lt;</span><span class="logo-name">Naveen</span><span
+                class="logo-bracket">/&gt;</span>
+        </div>
+        <ul class="nav-links" role="list">
+            <li><a href="#hero" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="section hero-section" aria-label="Hero">
+        <div class="hero-content">
+            <div class="hero-badge"><span class="badge-dot"></span><span>Available for work</span></div>
+            <h1 class="hero-name" id="hero-name">
+                <span class="hero-greeting">Hello, I'm</span>
+                <span class="name-text">Naveen</span>
+            </h1>
+            <p class="hero-tagline" id="hero-tagline">
+                Creative <span class="highlight">Developer</span> &amp;
+                <span class="highlight">Designer</span> crafting immersive digital experiences
+            </p>
+            <div class="hero-cta-group">
+                <a href="#projects" class="btn btn-primary ripple-btn" id="explore-btn">
+                    <span class="btn-text">Explore My Work</span><span class="btn-icon">→</span>
+                </a>
+                <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item"><span class="stat-number" data-count="15">0</span><span>+</span><span
+                        class="stat-label">Projects</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat-item"><span class="stat-number" data-count="3">0</span><span>+</span><span
+                        class="stat-label">Years Exp.</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat-item"><span class="stat-number" data-count="10">0</span><span>+</span><span
+                        class="stat-label">Clients</span></div>
+            </div>
+        </div>
+        <div class="scroll-indicator" aria-hidden="true">
+            <span class="scroll-text">Scroll</span>
+            <div class="scroll-line">
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+        <div class="hero-orb orb-1" aria-hidden="true"></div>
+        <div class="hero-orb orb-2" aria-hidden="true"></div>
+        <div class="hero-orb orb-3" aria-hidden="true"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section about-section" aria-label="About Me">
+        <div class="section-container">
+            <div class="section-header reveal-3d">
+                <span class="section-tag">Who I Am</span>
+                <h2 class="section-title">About <span class="highlight">Me</span></h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-image-wrap reveal-3d" style="--delay:0.1s">
+                    <div class="about-avatar">
+                        <div class="avatar-ring ring-1" aria-hidden="true"></div>
+                        <div class="avatar-ring ring-2" aria-hidden="true"></div>
+                        <div class="avatar-inner"><span class="avatar-initials">NK</span></div>
+                    </div>
+                    <div class="about-badge floating" aria-hidden="true"><span>💻</span><span>Full-Stack Dev</span>
+                    </div>
+                    <div class="about-badge-2 floating-delayed" aria-hidden="true"><span>🎨</span><span>UI/UX
+                            Design</span></div>
+                </div>
+                <div class="about-text reveal-3d" style="--delay:0.2s">
+                    <p class="about-lead">I build <span class="highlight">beautiful</span>, high-performance web
+                        experiences at the intersection of art and engineering.</p>
+                    <p class="about-body">Passionate about creating intuitive interfaces and robust backends. I love
+                        turning complex problems into elegant, user-friendly solutions.</p>
+                    <div class="about-tags">
+                        <span class="tag floating-tag">React</span>
+                        <span class="tag floating-tag">Node.js</span>
+                        <span class="tag floating-tag">Three.js</span>
+                        <span class="tag floating-tag">Python</span>
+                        <span class="tag floating-tag">GSAP</span>
+                        <span class="tag floating-tag">TypeScript</span>
+                        <span class="tag floating-tag">AWS</span>
+                        <span class="tag floating-tag">Figma</span>
+                    </div>
+                    <a href="#contact" class="btn btn-primary small ripple-btn">Let's Talk →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section projects-section" aria-label="Projects">
+        <div class="section-container">
+            <div class="section-header reveal-3d">
+                <span class="section-tag">What I've Built</span>
+                <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
+            </div>
+            <div class="projects-grid" role="list">
+                <article class="project-card reveal-3d" style="--delay:0.05s" data-tilt data-tilt-max="8"
+                    data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2" role="listitem">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="card-header">
+                        <span class="card-icon">✈️</span>
+                        <div class="card-links">
+                            <a href="https://naveen93929.github.io/tours-travel/" class="card-link" target="_blank"
+                                rel="noopener">Demo ↗</a>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Tours Travel</h3>
+                    <p class="card-desc">An immersive travel platform offering curated tours and holiday packages.
+                    </p>
+                    <div class="card-tags"><span class="card-tag">HTML</span><span class="card-tag">CSS</span><span
+                            class="card-tag">JavaScript</span></div>
+                </article>
+                <article class="project-card reveal-3d featured-card" style="--delay:0.1s" data-tilt data-tilt-max="8"
+                    data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2" role="listitem">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="featured-badge">✨ Featured</div>
+                    <div class="card-header">
+                        <span class="card-icon">☕</span>
+                        <div class="card-links">
+                            <a href="https://naveen93929.github.io/Coffee-corner/" class="card-link" target="_blank"
+                                rel="noopener">Demo ↗</a>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Coffee Corner</h3>
+                    <p class="card-desc">An elegant landing page for a coffee shop, featuring an immersive modern
+                        design.</p>
+                    <div class="card-tags"><span class="card-tag">HTML</span><span class="card-tag">CSS</span><span
+                            class="card-tag">Animations</span></div>
+                </article>
+                <article class="project-card reveal-3d" style="--delay:0.15s" data-tilt data-tilt-max="8"
+                    data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2" role="listitem">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="card-header">
+                        <span class="card-icon">🗺️</span>
+                        <div class="card-links">
+                            <a href="https://naveen93929.github.io/destiny-travel/" class="card-link" target="_blank"
+                                rel="noopener">Demo ↗</a>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Destiny Travel</h3>
+                    <p class="card-desc">A travel agency website helping users discover and book breathtaking
+                        destinations.</p>
+                    <div class="card-tags"><span class="card-tag">Responsive Design</span><span
+                            class="card-tag">UI/UX</span></div>
+                </article>
+                <article class="project-card reveal-3d" style="--delay:0.2s" data-tilt data-tilt-max="8"
+                    data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2" role="listitem">
+                    <div class="card-glow" aria-hidden="true"></div>
+                    <div class="card-header">
+                        <span class="card-icon">🤖</span>
+                        <div class="card-links">
+                            <a href="#" class="card-link" target="_blank" rel="noopener">Coming Soon ↗</a>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Personal Assistance</h3>
+                    <p class="card-desc">AI-powered virtual assistant project designed to help with daily tasks and
+                        productivity.</p>
+                    <div class="card-tags"><span class="card-tag">AI</span><span class="card-tag">Automation</span><span
+                            class="card-tag">Innovation</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section skills-section" aria-label="Skills">
+        <div class="section-container">
+            <div class="section-header reveal-3d">
+                <span class="section-tag">What I Know</span>
+                <h2 class="section-title">My <span class="highlight">Skills</span></h2>
+            </div>
+            <div class="skills-layout">
+                <div class="skills-bars reveal-3d" style="--delay:0.1s">
+                    <h3 class="skills-sub">Technical Proficiency</h3>
+                    <div class="skill-bar-item">
+                        <div class="skill-info"><span>JavaScript / TypeScript</span><span class="skill-pct">92%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-pct="92"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-info"><span>React / Next.js</span><span class="skill-pct">88%</span></div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-pct="88"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-info"><span>Node.js / Express</span><span class="skill-pct">85%</span></div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-pct="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-info"><span>Python / FastAPI</span><span class="skill-pct">80%</span></div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-pct="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-info"><span>Three.js / WebGL</span><span class="skill-pct">75%</span></div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-pct="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-info"><span>AWS / DevOps</span><span class="skill-pct">70%</span></div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-pct="70"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-icons reveal-3d" style="--delay:0.2s">
+                    <h3 class="skills-sub">Tools & Ecosystem</h3>
+                    <div class="icons-grid">
+                        <div class="skill-icon-card">
+                            <div class="skill-icon-inner"><span class="skill-emoji">⚛️</span><span>React</span></div>
+                        </div>
+                        <div class="skill-icon-card">
+                            <div class="skill-icon-inner"><span class="skill-emoji">🟢</span><span>Node.js</span></div>
+                        </div>
+                        <div class="skill-icon-card">
+                            <div class="skill-icon-inner"><span class="skill-emoji">🐍</span><span>Python</span></div>
+                        </div>
+                        <div class="skill-icon-card">
+                            <div class="skill-icon-inner"><span class="skill-emoji">🌐</span><span>Three.js</span></div>
+                        </div>
+                        <div class="skill-icon-card">
+                            <div class="skill-icon-inner"><span class="skill-emoji">🐳</span><span>Docker</span></div>
+                        </div>
+                        <div class="skill-icon-card">
+                            <div class="skill-icon-inner"><span class="skill-emoji">🎨</span><span>Figma</span></div>
+                        </div>
+                        <div class="skill-icon-card">
+                            <div class="skill-icon-inner"><span class="skill-emoji">☁️</span><span>AWS</span></div>
+                        </div>
+                        <div class="skill-icon-card">
+                            <div class="skill-icon-inner"><span class="skill-emoji">🔀</span><span>Git</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact-section" aria-label="Contact">
+        <div class="section-container">
+            <div class="section-header reveal-3d">
+                <span class="section-tag">Let's Connect</span>
+                <h2 class="section-title">Get In <span class="highlight">Touch</span></h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal-3d" style="--delay:0.1s">
+                    <p class="contact-lead">Ready to bring your vision to life? Let's build something amazing together.
+                    </p>
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <span class="contact-icon" aria-hidden="true">📧</span>
+                            <div><span class="contact-label">Email</span><a href="mailto:naveen@example.com"
+                                    class="contact-value">naveen@example.com</a></div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon" aria-hidden="true">💼</span>
+                            <div><span class="contact-label">LinkedIn</span><a href="https://linkedin.com"
+                                    target="_blank" rel="noopener" class="contact-value">linkedin.com/in/naveen</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon" aria-hidden="true">🐙</span>
+                            <div><span class="contact-label">GitHub</span><a href="https://github.com" target="_blank"
+                                    rel="noopener" class="contact-value">github.com/naveen</a></div>
+                        </div>
+                    </div>
+                </div>
+                <form id="contact-form" class="contact-form reveal-3d" style="--delay:0.2s" aria-label="Contact form"
+                    novalidate>
+                    <div class="form-group">
+                        <label for="form-name" class="form-label">Your Name</label>
+                        <input type="text" id="form-name" name="name" class="form-input glow-input"
+                            placeholder="John Doe" required autocomplete="name" />
+                    </div>
+                    <div class="form-group">
+                        <label for="form-email" class="form-label">Email Address</label>
+                        <input type="email" id="form-email" name="email" class="form-input glow-input"
+                            placeholder="john@example.com" required autocomplete="email" />
+                    </div>
+                    <div class="form-group">
+                        <label for="form-subject" class="form-label">Subject</label>
+                        <input type="text" id="form-subject" name="subject" class="form-input glow-input"
+                            placeholder="Project Inquiry" autocomplete="off" />
+                    </div>
+                    <div class="form-group">
+                        <label for="form-message" class="form-label">Message</label>
+                        <textarea id="form-message" name="message" class="form-input glow-input" rows="5"
+                            placeholder="Tell me about your project..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width ripple-btn" id="send-btn">
+                        <span class="btn-text">Send Message</span><span class="btn-icon">🚀</span>
+                    </button>
+                    <div id="form-success" class="form-success" aria-live="polite" role="status" hidden>
+                        ✨ Message sent! I'll get back to you soon.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <span class="logo-bracket">&lt;</span><span class="logo-name">Naveen</span><span
+                    class="logo-bracket">/&gt;</span>
+            </div>
+            <p class="footer-copy">© 2026 Naveen · Crafted with ✨ and a lot of ☕</p>
+            <div class="footer-links">
+                <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="mailto:naveen@example.com">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" aria-label="Back to top" class="back-to-top">↑</button>
+
+    <script src="js/stars.js"></script>
+    <script src="js/gsap-animations.js"></script>
+    <script src="js/wow.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
